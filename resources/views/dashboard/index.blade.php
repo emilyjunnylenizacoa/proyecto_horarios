@@ -4,7 +4,59 @@
 
 @section('content')
 <div class="p-6">
-    <h1 class="text-2xl font-bold text-gray-800 mb-6">Resumen General</h1>
+
+    <!-- Bienvenida -->
+    <section class="bg-gradient-to-r from-blue-700 to-indigo-700 rounded-2xl shadow-lg p-8 text-white mb-8">
+
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+
+            <div>
+
+                <p class="text-blue-100 uppercase tracking-widest text-sm">
+                    Sistema de Gestión de Horarios de la carrera de Ingenieria Informatica
+                </p>
+
+                <h1 class="text-4xl font-bold mt-2">
+                    ¡Bienvenido!
+                </h1>
+
+                <p class="mt-3 text-blue-100 text-lg">
+                    Panel principal de administración de la Carrera de Ingeniería Informática.
+                </p>
+
+            </div>
+
+            <div class="mt-6 lg:mt-0 text-left lg:text-right">
+
+                <p class="text-sm text-blue-100">
+                    Fecha actual
+                </p>
+
+                <h2 class="text-2xl font-semibold">
+                    {{ now()->format('d/m/Y') }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="flex items-center justify-between mb-6">
+
+        <div>
+
+            <h2 class="text-2xl font-bold text-gray-800">
+                Resumen General
+            </h2>
+
+            <p class="text-gray-500 mt-1">
+                Estado actual de los principales recursos del sistema.
+            </p>
+
+        </div>
+
+    </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
         <div class="rounded-2xl bg-blue-600 text-white p-5 shadow-lg">
