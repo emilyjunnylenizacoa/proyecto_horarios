@@ -32,6 +32,20 @@
 
         @endisset
 
-    </div>
+        @if(isset($route) && Route::has($route))
+
+            <div class="mt-5">
+
+                <a href="{{ route($route) }}"
+                class="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-800 transition">
+
+                    Ver módulo →
+
+                </a>
+
+            </div>
+
+        @endif
+            </div>
 
 </div>
