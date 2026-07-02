@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -33,5 +32,13 @@ class User extends Authenticatable
     public function savedSchedules()
     {
         return $this->hasMany(SavedSchedule::class);
+    }
+
+    /**
+     * Determina si el usuario tiene el rol de administrador.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->rol === 'admin';
     }
 }
