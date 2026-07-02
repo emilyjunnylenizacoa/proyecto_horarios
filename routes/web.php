@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AvailableClassController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\SpecialtyController;
 use App\Http\Controllers\TimeSlotController;
@@ -30,4 +31,8 @@ Route::resource('time-slots', TimeSlotController::class);
 Route::middleware(['auth'])->group(function () {
     Route::get('/perfil', [ProfileController::class, 'index'])->name('profile.index');
     Route::get('/perfil/editar', [ProfileController::class, 'edit'])->name('profile.edit');
+});
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('users', AdminUserController::class);
 });

@@ -24,5 +24,15 @@
                 Perfil
             </a>
         </li>
+        @auth
+            @if (auth()->user()->rol === 'admin')
+                <li>
+                    <a href="{{ route('admin.users.index') }}"
+                       class="block px-3 py-1.5 rounded-lg transition {{ request()->is('admin/users*') ? 'bg-white/15 font-semibold' : 'hover:bg-white/10' }}">
+                        Usuarios
+                    </a>
+                </li>
+            @endif
+        @endauth
     </ul>
 </nav>
