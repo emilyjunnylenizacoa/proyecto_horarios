@@ -23,7 +23,7 @@
                 <h2 class="font-bold text-gray-800">{{ $schedule->nombre_horario }}</h2>
                 <p class="text-sm text-gray-500 mb-3">Gestion: {{ $schedule->gestion }}</p>
                 <div class="flex gap-2">
-                    <a href="{{ route('saved-schedules.show', $schedule) }}" class="px-3 py-1 text-xs text-white bg-blue-600 rounded hover:bg-blue-700">Ver</a>
+                    <a href="{{ route('saved-schedules.show', $schedule) }}" class="px-3 py-1 text-xs text-white bg-red-700 rounded hover:bg-red-800">Ver</a>
                     <form method="POST" action="{{ route('saved-schedules.destroy', $schedule) }}" onsubmit="return confirm('¿Eliminar este horario guardado?')">
                         @csrf
                         @method('DELETE')

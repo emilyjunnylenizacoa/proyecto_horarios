@@ -10,10 +10,10 @@
             <p class="text-sm text-gray-500">Gestion: {{ $savedSchedule->gestion }}</p>
         </div>
         <div class="flex gap-2">
-            <a href="{{ route('saved-schedules.print', $savedSchedule) }}" target="_blank" class="px-4 py-2 text-white font-semibold bg-gray-700 rounded-lg shadow hover:bg-gray-800 transition">
+            <a href="{{ route('saved-schedules.print', $savedSchedule) }}" target="_blank" class="px-4 py-2 text-white font-semibold bg-red-700 rounded-lg shadow hover:bg-red-800 transition">
                 Imprimir
             </a>
-            <a href="{{ route('saved-schedules.index') }}" class="px-4 py-2 text-gray-700 font-semibold bg-gray-200 rounded-lg hover:bg-gray-300 transition">
+            <a href="{{ route('saved-schedules.index') }}" class="px-4 py-2 text-red-700 font-semibold bg-red-100 rounded-lg hover:bg-red-200 transition">
                 Volver
             </a>
         </div>
@@ -53,8 +53,8 @@
                                 <td class="px-3 py-2 border align-top">
                                     @if (isset($grid[$diaNum][$hora]))
                                         @php $class = $grid[$diaNum][$hora]; @endphp
-                                        <div class="p-2 rounded bg-blue-50 border border-blue-200">
-                                            <p class="font-semibold text-blue-900">{{ $class->subject->sigla }}</p>
+                                        <div class="p-2 rounded bg-red-50 border border-red-200">
+                                            <p class="font-semibold text-red-900">{{ $class->subject->sigla }}</p>
                                             <p class="text-xs text-gray-600">{{ $class->teacher->nombre_completo }}</p>
                                             <p class="text-xs text-gray-500">{{ $class->classroom->codigo }}</p>
                                         </div>

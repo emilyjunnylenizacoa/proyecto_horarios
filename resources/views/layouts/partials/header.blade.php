@@ -1,8 +1,8 @@
-<header class="bg-slate-800 text-white shadow-md">
+<header class="bg-red-800 text-white shadow-md">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between flex-wrap">
 
-        <a href="{{ url('/') }}" class="font-display text-xl font-bold tracking-wide hover:text-slate-200 transition">
-            Gestor de Horarios
+        <a href="{{ url('/') }}" class="font-display text-xl font-bold tracking-wide hover:text-red-200 transition">
+            UATF · Gestor de Horarios
         </a>
 
         <button

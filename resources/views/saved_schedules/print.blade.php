@@ -9,7 +9,7 @@
         p.subtitle { font-size: 13px; color: #6b7280; margin-bottom: 16px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { border: 1px solid #9ca3af; padding: 6px 8px; text-align: left; font-size: 12px; vertical-align: top; }
-        th { background: #fee2e2; }
+        th { background: #b30000; color: #fff; }
         @media print {
             .no-print { display: none; }
         }

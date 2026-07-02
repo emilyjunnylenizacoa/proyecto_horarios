@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AvailableClassApiController;
 use App\Http\Controllers\ClassroomController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
@@ -10,3 +11,4 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 Route::apiResource('users', UserController::class);
 Route::apiResource('classrooms', ClassroomController::class);
+Route::post('available-classes/check-conflicts', [AvailableClassApiController::class, 'checkConflicts']);

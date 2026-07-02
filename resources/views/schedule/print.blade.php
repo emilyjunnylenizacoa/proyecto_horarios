@@ -8,7 +8,7 @@
         h1 { font-size: 20px; margin-bottom: 16px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { border: 1px solid #9ca3af; padding: 6px 8px; text-align: left; font-size: 12px; vertical-align: top; }
-        th { background: #fee2e2; }
+        th { background: #b30000; color: #fff; }
         .clase { margin-bottom: 4px; }
         .clase strong { display: block; }
         @media print {
