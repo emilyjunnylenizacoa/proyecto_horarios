@@ -4,3 +4,4 @@
 
 - Miguel Angel Sunagua Choqueticlla
 - Davinia
+- Yessica Rojas
