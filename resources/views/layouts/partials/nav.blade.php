@@ -7,8 +7,14 @@
             </a>
         </li>
         <li>
-            <a href="{{ url('/horarios') }}"
-               class="block px-3 py-1.5 rounded-lg transition {{ request()->is('horarios*') ? 'bg-white/15 font-semibold' : 'hover:bg-white/10' }}">
+            <a href="{{ route('schedule.grid') }}"
+               class="block px-3 py-1.5 rounded-lg transition {{ request()->is('horarios') ? 'bg-white/15 font-semibold' : 'hover:bg-white/10' }}">
+                Horario General
+            </a>
+        </li>
+        <li>
+            <a href="{{ route('saved-schedules.index') }}"
+               class="block px-3 py-1.5 rounded-lg transition {{ request()->is('mis-horarios*') ? 'bg-white/15 font-semibold' : 'hover:bg-white/10' }}">
                 Mis Horarios
             </a>
         </li>
