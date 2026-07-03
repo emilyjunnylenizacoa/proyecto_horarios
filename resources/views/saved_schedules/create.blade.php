@@ -12,23 +12,44 @@
         <div class="bg-white p-6 rounded-lg shadow mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
                 <label for="nombre_horario" class="block text-sm font-medium text-gray-700 mb-1">Nombre del horario</label>
-                <input type="text" name="nombre_horario" id="nombre_horario" value="{{ old('nombre_horario') }}" class="w-full border rounded-lg px-3 py-2">
+                <input type="text" name="nombre_horario" id="nombre_horario" required value="{{ old('nombre_horario') }}" class="w-full border rounded-lg px-3 py-2">
                 @error('nombre_horario')
                     <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
                 @enderror
             </div>
             <div>
                 <label for="gestion" class="block text-sm font-medium text-gray-700 mb-1">Gestion</label>
-                <input type="text" name="gestion" id="gestion" placeholder="Ej. 2026-2" value="{{ old('gestion') }}" class="w-full border rounded-lg px-3 py-2">
+                <input type="text" name="gestion" id="gestion" required placeholder="Ej. 2026-2" value="{{ old('gestion') }}" class="w-full border rounded-lg px-3 py-2">
                 @error('gestion')
                     <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
                 @enderror
             </div>
         </div>
+        <div>
+           <label for="semester_filter" class="block text-sm font-medium text-gray-700 mb-1">
+               Filtrar por semestre
+           </label>
+
+          <select id="semester_filter" class="w-full border rounded-lg px-3 py-2">
+               <option value="">Todos</option>
+               @foreach($semesters as $semester)
+                  <option value="{{ $semester->id }}">
+                     {{ $semester->nombre }}
+                  </option>
+               @endforeach
+          </select>
+        </div>
 
         @error('available_class_ids')
             <p class="text-red-600 text-sm mb-3">{{ $message }}</p>
         @enderror
+
+        <div class="mb-3">
+           <span class="font-semibold">
+             Clases seleccionadas:
+           </span>
+           <span id="selected-count">0</span>
+        </div>
 
         <div class="overflow-x-auto bg-white rounded-lg shadow mb-6">
             <table class="w-full text-sm text-left">
@@ -44,7 +65,7 @@
                 </thead>
                 <tbody class="divide-y divide-gray-200">
                     @forelse ($availableClasses as $class)
-                        <tr class="hover:bg-gray-50">
+                        <tr class="hover:bg-gray-50" data-semester="{{ $class->semester_id }}">
                             <td class="px-4 py-3">
                                 <input type="checkbox" name="available_class_ids[]" value="{{ $class->id }}"
                                     @checked(collect(old('available_class_ids', []))->contains($class->id))>
@@ -74,4 +95,43 @@
         </div>
     </form>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const semester = document.getElementById('semester_filter');
+    const counter = document.getElementById('selected-count');
+    const checks = document.querySelectorAll('input[name="available_class_ids[]"]');
+
+    function actualizarContador() {
+        let total = 0;
+
+        checks.forEach(c => {
+            if (c.checked) total++;
+        });
+
+        counter.textContent = total;
+    }
+
+    semester.addEventListener('change', function () {
+
+        document.querySelectorAll('tbody tr').forEach(row => {
+
+            if (!semester.value || row.dataset.semester == semester.value) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+
+        });
+
+    });
+
+    checks.forEach(c => {
+        c.addEventListener('change', actualizarContador);
+    });
+
+    actualizarContador();
+
+});
+</script>
 @endsection
