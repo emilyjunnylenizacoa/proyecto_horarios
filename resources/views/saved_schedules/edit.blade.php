@@ -69,7 +69,7 @@
             <button type="submit" class="px-4 py-2 text-white font-semibold bg-red-700 rounded-lg shadow hover:bg-red-800 transition">
                 Actualizar Horario
             </button>
-            <a href="{{ route('saved-schedules.show', $savedSchedule) }}" class="px-4 py-2 text-gray-700 font-semibold bg-gray-200 rounded-lg hover:bg-gray-300 transition">
+            <a href="#" class="px-4 py-2 text-gray-700 font-semibold bg-gray-200 rounded-lg hover:bg-gray-300 transition">
                 Cancelar
             </a>
         </div>
