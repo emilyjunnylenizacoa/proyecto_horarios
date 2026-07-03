@@ -6,19 +6,14 @@ use App\Http\Requests\StoreSubjectTeacherRequest;
 use App\Http\Requests\UpdateSubjectTeacherRequest;
 use App\Models\Subject;
 use App\Models\Teacher;
-use Illuminate\Support\Facades\DB;
 
 class SubjectTeacherController extends Controller
 {
     public function index()
     {
-        $assignments = DB::table('subject_teacher')
-            ->join('subjects', 'subject_teacher.subject_id', '=', 'subjects.id')
-            ->join('teachers', 'subject_teacher.teacher_id', '=', 'teachers.id')
-            ->select('subject_teacher.subject_id', 'subject_teacher.teacher_id', 'subjects.sigla as subject_sigla', 'subjects.nombre as subject_name', 'teachers.prefijo_academico', 'teachers.nombre_completo')
-            ->paginate(15);
+        $subjects = Subject::with('teachers')->paginate(15);
 
-        return view('subject-teacher.index', compact('assignments'));
+        return view('subject-teacher.index', compact('subjects'));
     }
 
     public function create()
@@ -31,7 +26,8 @@ class SubjectTeacherController extends Controller
 
     public function store(StoreSubjectTeacherRequest $request)
     {
-        DB::table('subject_teacher')->insert($request->validated());
+        $subject = Subject::findOrFail($request->subject_id);
+        $subject->teachers()->attach($request->teacher_id);
 
         return redirect()->route('subject-teacher.index')
             ->with('success', 'Asignacion registrada correctamente.');
@@ -52,12 +48,10 @@ class SubjectTeacherController extends Controller
 
     public function update(UpdateSubjectTeacherRequest $request, Subject $subject, Teacher $teacher)
     {
-        DB::table('subject_teacher')
-            ->where('subject_id', $subject->id)
-            ->where('teacher_id', $teacher->id)
-            ->delete();
+        $subject->teachers()->detach($teacher->id);
 
-        DB::table('subject_teacher')->insert($request->validated());
+        $newSubject = Subject::findOrFail($request->subject_id);
+        $newSubject->teachers()->attach($request->teacher_id);
 
         return redirect()->route('subject-teacher.index')
             ->with('success', 'Asignacion actualizada correctamente.');
@@ -65,10 +59,7 @@ class SubjectTeacherController extends Controller
 
     public function destroy(Subject $subject, Teacher $teacher)
     {
-        DB::table('subject_teacher')
-            ->where('subject_id', $subject->id)
-            ->where('teacher_id', $teacher->id)
-            ->delete();
+        $subject->teachers()->detach($teacher->id);
 
         return redirect()->route('subject-teacher.index')
             ->with('success', 'Asignacion eliminada correctamente.');

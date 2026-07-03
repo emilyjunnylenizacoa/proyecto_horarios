@@ -29,22 +29,28 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
-                @forelse ($assignments as $item)
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-3">{{ $item->subject_name }}</td>
-                        <td class="px-4 py-3">{{ $item->subject_sigla }}</td>
-                        <td class="px-4 py-3">{{ $item->nombre_completo }}</td>
-                        <td class="px-4 py-3">{{ $item->prefijo_academico }}</td>
-                        <td class="px-4 py-3 flex gap-2">
-                            <a href="{{ route('subject-teacher.show', [$item->subject_id, $item->teacher_id]) }}" class="px-3 py-1 text-xs text-white bg-blue-600 rounded hover:bg-blue-700">Ver</a>
-                            <a href="{{ route('subject-teacher.edit', [$item->subject_id, $item->teacher_id]) }}" class="px-3 py-1 text-xs text-white bg-yellow-600 rounded hover:bg-yellow-700">Editar</a>
-                            <form method="POST" action="{{ route('subject-teacher.destroy', [$item->subject_id, $item->teacher_id]) }}" onsubmit="return confirm('¿Eliminar esta asignación?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="px-3 py-1 text-xs text-white bg-red-600 rounded hover:bg-red-700">Eliminar</button>
-                            </form>
-                        </td>
-                    </tr>
+                @forelse ($subjects as $subject)
+                    @forelse ($subject->teachers as $teacher)
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-4 py-3">{{ $subject->nombre }}</td>
+                            <td class="px-4 py-3">{{ $subject->sigla }}</td>
+                            <td class="px-4 py-3">{{ $teacher->nombre_completo }}</td>
+                            <td class="px-4 py-3">{{ $teacher->prefijo_academico }}</td>
+                            <td class="px-4 py-3 flex gap-2">
+                                <a href="{{ route('subject-teacher.show', [$subject, $teacher]) }}" class="px-3 py-1 text-xs text-white bg-blue-600 rounded hover:bg-blue-700">Ver</a>
+                                <a href="{{ route('subject-teacher.edit', [$subject, $teacher]) }}" class="px-3 py-1 text-xs text-white bg-yellow-600 rounded hover:bg-yellow-700">Editar</a>
+                                <form method="POST" action="{{ route('subject-teacher.destroy', [$subject, $teacher]) }}" onsubmit="return confirm('¿Eliminar esta asignación?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="px-3 py-1 text-xs text-white bg-red-600 rounded hover:bg-red-700">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-4 py-3 text-gray-400 italic">Sin profesores asignados</td>
+                        </tr>
+                    @endforelse
                 @empty
                     <tr>
                         <td colspan="5" class="px-4 py-8 text-center text-gray-500">No hay asignaciones registradas.</td>
@@ -55,7 +61,7 @@
     </div>
 
     <div class="mt-4">
-        {{ $assignments->links() }}
+        {{ $subjects->links() }}
     </div>
 </div>
 @endsection
