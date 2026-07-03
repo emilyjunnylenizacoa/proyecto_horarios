@@ -11,6 +11,7 @@ use App\Http\Controllers\SpecialtyController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TimeSlotController;
 use App\Http\Controllers\AuditController;
+use App\Http\Controllers\TeacherController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -34,6 +35,7 @@ Route::resource('semesters', SemesterController::class);
 Route::resource('specialties', SpecialtyController::class);
 Route::resource('time-slots', TimeSlotController::class);
 Route::resource('groups', GroupController::class);
+Route::resource('teachers', TeacherController::class);
 
 Route::get('/horario', [ScheduleController::class, 'index'])->name('schedule.grid');
 Route::get('/horario/imprimir', [ScheduleController::class, 'print'])->name('schedule.print');
