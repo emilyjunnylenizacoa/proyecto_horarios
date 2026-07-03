@@ -14,7 +14,7 @@ class UpdateGroupRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nombre' => ['required', 'string', 'max:255', 'unique:groups,nombre,' . $this->route('group')->id],
+            'nombre' => ['required', 'string', 'max:255', 'unique:groups,nombre,'.$this->route('group')->id],
         ];
     }
 }

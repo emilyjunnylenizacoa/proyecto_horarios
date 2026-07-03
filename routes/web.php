@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AvailableClassController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GroupController;
@@ -10,7 +11,6 @@ use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\SpecialtyController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TimeSlotController;
-use App\Http\Controllers\AuditController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,8 +20,8 @@ Route::get('/', function () {
 Route::get('/home_layout', function () {
     return view('layout');
 });
-Route::get("/hola",function(){
-    return "Hola mundo";
+Route::get('/hola', function () {
+    return 'Hola mundo';
 });
 
 Route::get('/subjects', function () {

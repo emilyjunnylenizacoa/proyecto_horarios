@@ -46,5 +46,4 @@ class Subject extends Model
             'subject_id'
         );
     }
-    
 }

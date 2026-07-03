@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use App\Models\Audit;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -37,7 +37,7 @@ class UserController extends Controller
             'user_id' => Auth::id(),
             'modulo' => 'Usuarios',
             'accion' => 'CREATE',
-            'descripcion' => 'Se creó el usuario: ' . $user->name . ' ' . $user->lastname,
+            'descripcion' => 'Se creó el usuario: '.$user->name.' '.$user->lastname,
             'ip' => $request->ip(),
         ]);
 
@@ -66,7 +66,7 @@ class UserController extends Controller
                 'string',
                 'email',
                 'max:255',
-                Rule::unique('users')->ignore($user->id)
+                Rule::unique('users')->ignore($user->id),
             ],
             'password' => 'sometimes|required|string|min:8|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/',
             'rol' => ['sometimes', 'required', 'string', Rule::in(['admin', 'estudiante'])],
@@ -78,7 +78,7 @@ class UserController extends Controller
             'user_id' => Auth::id(),
             'modulo' => 'Usuarios',
             'accion' => 'UPDATE',
-            'descripcion' => 'Se actualizó el usuario: ' . $user->name . ' ' . $user->lastname,
+            'descripcion' => 'Se actualizó el usuario: '.$user->name.' '.$user->lastname,
             'ip' => $request->ip(),
         ]);
 
@@ -90,7 +90,7 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
-        $nombre = $user->name . ' ' . $user->lastname;
+        $nombre = $user->name.' '.$user->lastname;
 
         $user->delete();
 
@@ -98,7 +98,7 @@ class UserController extends Controller
             'user_id' => Auth::id(),
             'modulo' => 'Usuarios',
             'accion' => 'DELETE',
-            'descripcion' => 'Se eliminó el usuario: ' . $nombre,
+            'descripcion' => 'Se eliminó el usuario: '.$nombre,
             'ip' => request()->ip(),
         ]);
 

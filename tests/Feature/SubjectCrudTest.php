@@ -1,10 +1,12 @@
 <?php
 
 use App\Models\Subject;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 uses(
-    Tests\TestCase::class,
-    Illuminate\Foundation\Testing\RefreshDatabase::class,
+    TestCase::class,
+    RefreshDatabase::class,
 );
 
 it('lists subjects', function () {

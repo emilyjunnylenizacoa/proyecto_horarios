@@ -20,21 +20,21 @@ class SubjectPrerequisiteController extends Controller
                 'sigla' => $subject->sigla,
                 'nombre' => $subject->nombre,
             ],
-            'prerequisites' => $subject->prerequisites
+            'prerequisites' => $subject->prerequisites,
         ]);
     }
+
     /**
      * Store a newly created resource in storage.
      */
     public function store(
-    StoreSubjectPrerequisiteRequest $request,
-    Subject $subject
-    )
-    {
+        StoreSubjectPrerequisiteRequest $request,
+        Subject $subject
+    ) {
         // Verificar que la materia no sea prerrequisito de sí misma
         if ($subject->id == $request->prerequisite_subject_id) {
             return response()->json([
-                'message' => 'Una materia no puede ser prerrequisito de sí misma.'
+                'message' => 'Una materia no puede ser prerrequisito de sí misma.',
             ], 422);
         }
 
@@ -45,7 +45,7 @@ class SubjectPrerequisiteController extends Controller
 
         if ($exists) {
             return response()->json([
-                'message' => 'Este prerrequisito ya está registrado para esta materia.'
+                'message' => 'Este prerrequisito ya está registrado para esta materia.',
             ], 409);
         }
 
@@ -57,9 +57,10 @@ class SubjectPrerequisiteController extends Controller
 
         return response()->json([
             'message' => 'Prerrequisito registrado correctamente.',
-            'data' => $subjectPrerequisite
+            'data' => $subjectPrerequisite,
         ], 201);
     }
+
     /**
      * Display the specified resource.
      */
@@ -85,12 +86,12 @@ class SubjectPrerequisiteController extends Controller
 
         if ($deleted === 0) {
             return response()->json([
-                'message' => 'La relación de prerrequisito no existe.'
+                'message' => 'La relación de prerrequisito no existe.',
             ], 404);
         }
 
         return response()->json([
-            'message' => 'Prerrequisito eliminado correctamente.'
+            'message' => 'Prerrequisito eliminado correctamente.',
         ], 200);
     }
 }
