@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSavedScheduleRequest;
+use App\Http\Requests\UpdateSavedScheduleRequest;
 use App\Models\AvailableClass;
 use App\Models\SavedSchedule;
 use App\Models\Semester;
@@ -78,6 +79,33 @@ class SavedScheduleController extends Controller
 
         return redirect()->route('saved-schedules.index')
             ->with('success', 'Horario eliminado correctamente.');
+    }
+
+    public function edit(SavedSchedule $savedSchedule)
+    {
+        $savedSchedule->load('availableClasses');
+
+        $semesters = Semester::all();
+        $availableClasses = AvailableClass::with(['subject', 'teacher', 'classroom', 'timeSlot', 'group'])
+            ->orderBy('time_slot_id')
+            ->get();
+
+        $selectedIds = $savedSchedule->availableClasses->pluck('id')->toArray();
+
+        return view('saved_schedules.edit', compact('savedSchedule', 'semesters', 'availableClasses', 'selectedIds'));
+    }
+
+    public function update(UpdateSavedScheduleRequest $request, SavedSchedule $savedSchedule)
+    {
+        $savedSchedule->update([
+            'nombre_horario' => $request->validated('nombre_horario'),
+            'gestion' => $request->validated('gestion'),
+        ]);
+
+        $savedSchedule->availableClasses()->sync($request->validated('available_class_ids'));
+
+        return redirect()->route('saved-schedules.show', $savedSchedule)
+            ->with('success', 'Horario actualizado correctamente.');
     }
 
     // guarda una sola clase (no un arreglo), porque es el horario

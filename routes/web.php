@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AvailableClassController;
 use App\Http\Controllers\ClassroomWebController;
 use App\Http\Controllers\DashboardController;
@@ -11,14 +12,11 @@ use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\SpecialtyController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TimeSlotController;
-use App\Http\Controllers\AuditController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
-
-
 
 Route::get('/subjects', function () {
     return view('subjects.index');
@@ -38,7 +36,7 @@ Route::post('/classrooms', [ClassroomWebController::class, 'store'])->name('clas
 Route::get('/horario', [ScheduleController::class, 'index'])->name('schedule.grid');
 Route::get('/horario/imprimir', [ScheduleController::class, 'print'])->name('schedule.print');
 
-Route::resource('saved-schedules', SavedScheduleController::class)->except(['edit', 'update']);
+Route::resource('saved-schedules', SavedScheduleController::class)->only(['edit', 'update']);
 Route::get('/saved-schedules/{savedSchedule}/imprimir', [SavedScheduleController::class, 'print'])->name('saved-schedules.print');
 // Ruta del módulo de Auditoría
 Route::resource('audits', AuditController::class)->only(['index']);

@@ -10,6 +10,9 @@
             <p class="text-sm text-gray-500">Gestion: {{ $savedSchedule->gestion }}</p>
         </div>
         <div class="flex gap-2">
+            <a href="{{ route('saved-schedules.edit', $savedSchedule) }}" class="px-4 py-2 text-white font-semibold bg-red-700 rounded-lg shadow hover:bg-red-800 transition">
+                Editar
+            </a>
             <a href="{{ route('saved-schedules.print', $savedSchedule) }}" target="_blank" class="px-4 py-2 text-white font-semibold bg-gray-700 rounded-lg shadow hover:bg-gray-800 transition">
                 Imprimir
             </a>

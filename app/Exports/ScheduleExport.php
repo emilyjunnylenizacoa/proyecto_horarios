@@ -4,21 +4,15 @@ namespace App\Exports;
 
 use App\Models\SavedSchedule;
 use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
-use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithEvents;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use Maatwebsite\Excel\Events\AfterSheet;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class ScheduleExport implements
-    FromCollection,
-    WithHeadings,
-    ShouldAutoSize,
-    WithStyles,
-    WithEvents,
-    WithTitle
+class ScheduleExport implements FromCollection, ShouldAutoSize, WithEvents, WithHeadings, WithStyles, WithTitle
 {
     protected $schedule;
 
@@ -55,7 +49,7 @@ class ScheduleExport implements
 
                 'Materia' => $class->subject->nombre,
 
-                'Docente' => $class->teacher->prefijo_academico . ' ' .
+                'Docente' => $class->teacher->prefijo_academico.' '.
                               $class->teacher->nombre_completo,
 
                 'Aula' => $class->classroom->codigo,
@@ -68,9 +62,9 @@ class ScheduleExport implements
 
                 'Día' => $dias[$class->timeSlot->dia_semana],
 
-                'Hora Inicio' => substr($class->timeSlot->hora_inicio,0,5),
+                'Hora Inicio' => substr($class->timeSlot->hora_inicio, 0, 5),
 
-                'Hora Fin' => substr($class->timeSlot->hora_fin,0,5),
+                'Hora Fin' => substr($class->timeSlot->hora_fin, 0, 5),
 
             ];
 
@@ -90,13 +84,15 @@ class ScheduleExport implements
             'Especialidad',
             'Día',
             'Hora Inicio',
-            'Hora Fin'
+            'Hora Fin',
         ];
     }
+
     public function title(): string
     {
         return 'Horario';
     }
+
     public function styles(Worksheet $sheet)
     {
         return [
@@ -110,70 +106,71 @@ class ScheduleExport implements
 
         ];
     }
+
     public function registerEvents(): array
-{
-    return [
+    {
+        return [
 
-        AfterSheet::class => function (AfterSheet $event) {
+            AfterSheet::class => function (AfterSheet $event) {
 
-            $sheet = $event->sheet;
+                $sheet = $event->sheet;
 
-            // Fondo del encabezado
+                // Fondo del encabezado
 
-            $sheet->getStyle('A1:J1')->applyFromArray([
+                $sheet->getStyle('A1:J1')->applyFromArray([
 
-                'fill' => [
-                    'fillType' => 'solid',
-                    'startColor' => [
-                        'rgb' => '4F81BD',
-                    ],
-                ],
-
-                'font' => [
-                    'bold' => true,
-                    'color' => [
-                        'rgb' => 'FFFFFF',
-                    ],
-                ],
-
-                'alignment' => [
-                    'horizontal' => 'center',
-                    'vertical' => 'center',
-                ],
-
-            ]);
-
-            // Bordes de toda la tabla
-
-            $ultimaFila = $sheet->getHighestRow();
-
-            $sheet->getStyle("A1:J{$ultimaFila}")
-                ->applyFromArray([
-
-                    'borders' => [
-
-                        'allBorders' => [
-
-                            'borderStyle' => 'thin',
-
+                    'fill' => [
+                        'fillType' => 'solid',
+                        'startColor' => [
+                            'rgb' => '4F81BD',
                         ],
+                    ],
 
+                    'font' => [
+                        'bold' => true,
+                        'color' => [
+                            'rgb' => 'FFFFFF',
+                        ],
+                    ],
+
+                    'alignment' => [
+                        'horizontal' => 'center',
+                        'vertical' => 'center',
                     ],
 
                 ]);
 
-            // Centrar contenido
+                // Bordes de toda la tabla
 
-            $sheet->getStyle("A1:J{$ultimaFila}")
-                ->getAlignment()
-                ->setHorizontal('center');
+                $ultimaFila = $sheet->getHighestRow();
 
-            // Congelar encabezados
+                $sheet->getStyle("A1:J{$ultimaFila}")
+                    ->applyFromArray([
 
-            $sheet->freezePane('A2');
+                        'borders' => [
 
-        },
+                            'allBorders' => [
 
-    ];
-}
+                                'borderStyle' => 'thin',
+
+                            ],
+
+                        ],
+
+                    ]);
+
+                // Centrar contenido
+
+                $sheet->getStyle("A1:J{$ultimaFila}")
+                    ->getAlignment()
+                    ->setHorizontal('center');
+
+                // Congelar encabezados
+
+                $sheet->freezePane('A2');
+
+            },
+
+        ];
+    }
 }

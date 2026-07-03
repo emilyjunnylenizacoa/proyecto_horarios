@@ -7,13 +7,6 @@ use App\Models\Semester;
 use App\Models\Subject;
 use App\Models\Teacher;
 use App\Models\TimeSlot;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
-
-uses(
-    TestCase::class,
-    RefreshDatabase::class,
-);
 
 beforeEach(function () {
     $this->subject = Subject::factory()->create();

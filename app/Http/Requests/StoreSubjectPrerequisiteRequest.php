@@ -18,26 +18,24 @@ class StoreSubjectPrerequisiteRequest extends FormRequest
      * Reglas de validación.
      */
     public function rules(): array
-{
-    return [
-        'prerequisite_subject_id' => [
-            'required',
-            'exists:subjects,id',
-        ],
-    ];
-}
+    {
+        return [
+            'prerequisite_subject_id' => [
+                'required',
+                'exists:subjects,id',
+            ],
+        ];
+    }
 
     /**
      * Mensajes personalizados.
      */
     public function messages(): array
-{
-    return [
-        'prerequisite_subject_id.required' =>
-            'Debe seleccionar un prerrequisito.',
+    {
+        return [
+            'prerequisite_subject_id.required' => 'Debe seleccionar un prerrequisito.',
 
-        'prerequisite_subject_id.exists' =>
-            'La materia prerrequisito no existe.',
-    ];
-}
+            'prerequisite_subject_id.exists' => 'La materia prerrequisito no existe.',
+        ];
+    }
 }

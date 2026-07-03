@@ -2,11 +2,6 @@
 
 use App\Models\Subject;
 
-uses(
-    Tests\TestCase::class,
-    Illuminate\Foundation\Testing\RefreshDatabase::class,
-);
-
 it('lists subjects', function () {
     Subject::factory()->count(3)->create();
 
