@@ -11,12 +11,6 @@
         </a>
     </div>
 
-    @if (session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-100 text-green-800 rounded-lg">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="overflow-x-auto bg-white rounded-lg shadow">
         <table class="w-full text-sm text-left">
             <thead class="text-white bg-red-800">

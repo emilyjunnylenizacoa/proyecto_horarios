@@ -11,12 +11,6 @@
         </a>
     </div>
 
-    @if (session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-100 text-green-800 rounded-lg">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         @forelse ($savedSchedules as $schedule)
             <div class="bg-white p-4 rounded-lg shadow">

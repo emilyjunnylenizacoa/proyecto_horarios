@@ -8,7 +8,7 @@ class AuditController extends Controller
 {
     public function index()
     {
-        $audits = Audit::latest()->paginate(10);
+        $audits = Audit::with('user')->latest()->paginate(10);
 
         return view('audits.index', compact('audits'));
     }
