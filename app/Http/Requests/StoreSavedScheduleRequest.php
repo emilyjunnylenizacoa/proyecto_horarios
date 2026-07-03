@@ -17,7 +17,7 @@ class StoreSavedScheduleRequest extends FormRequest
     {
         return [
             'nombre_horario' => ['required', 'string', 'max:255'],
-            'gestion' => ['required', 'string', 'max:50'],
+            'gestion' => ['required', 'string', 'max:50', 'regex:/^\d{4}-[12]$/'],
             'available_class_ids' => ['required', 'array', 'min:1'],
             'available_class_ids.*' => ['integer', 'exists:available_classes,id'],
         ];

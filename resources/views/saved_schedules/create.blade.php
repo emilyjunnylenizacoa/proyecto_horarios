@@ -19,7 +19,7 @@
             </div>
             <div>
                 <label for="gestion" class="block text-sm font-medium text-gray-700 mb-1">Gestion</label>
-                <input type="text" name="gestion" id="gestion" placeholder="Ej. 2026-2" value="{{ old('gestion') }}" class="w-full border rounded-lg px-3 py-2">
+                <input type="text" name="gestion" id="gestion" placeholder="2026-1" value="{{ old('gestion') }}" class="w-full border rounded-lg px-3 py-2">
                 @error('gestion')
                     <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
                 @enderror
